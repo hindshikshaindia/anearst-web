@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/anearst-web/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Anearst — Thailand Travel Companion, Phrasebook, Veg Guide &amp; Trip Planner">
+  <meta name="theme-color" content="#0D1117">
+
+  <!-- iOS / Safari PWA meta tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Anearst">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>Anearst</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #0D1117;
+      color: #F0F6FC;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overscroll-behavior: none;
+    }
+    #loading-splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0D1117;
+      z-index: 9999;
+      transition: opacity 0.3s ease;
+    }
+    #loading-splash img {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    #loading-splash .title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #F5C451;
+    }
+    #loading-splash .sub {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #9BA3AF;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-splash">
+    <img src="icons/Icon-192.png" alt="Anearst">
+    <div class="title">Anearst</div>
+    <div class="sub">Loading travel companion...</div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function() {
+      var el = document.getElementById('loading-splash');
+      if (el) {
+        el.style.opacity = '0';
+        setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 350);
+      }
+    });
+  </script>
+  <script src="anearst_web_bridge.js"></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
